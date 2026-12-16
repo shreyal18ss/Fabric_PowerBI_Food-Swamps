@@ -2,8 +2,6 @@
 
 A proof of concept that takes public health and food data end to end in Microsoft Fabric (Lakehouse, PySpark notebooks, MLflow) and presents it in a Power BI Direct Lake report. It asks one question: **do places with more junk-food outlets than healthy food stores have more obesity and diabetes?** The question is tested at three levels: US counties, countries of the world, and Indian districts.
 
-
-
 ## Key findings
 
 | | Finding |
@@ -160,7 +158,7 @@ Public sources ──► Bronze (raw files/tables) ──► Gold (joined tables
 - **Microsoft Fabric**: Lakehouse, notebooks, F2 capacity
 - **PySpark + pandas**: download, clean and join the data
 - **scikit-learn + MLflow**: a gradient-boosting model (R² ≈ 0.60) and run tracking
-- **Power BI**: a Direct Lake semantic model, DAX measures and a 3-page report
+- **Power BI**: a Direct Lake semantic model, DAX measures and a 5-page report
 
 ## Data sources (all free and public)
 
@@ -175,22 +173,18 @@ Public sources ──► Bronze (raw files/tables) ──► Gold (joined tables
 ## Repository layout
 
 ```
-food-swamps/
+Fabric_PowerBI_Food-Swamps/
 ├─ README.md
-├─ notebooks/          # Fabric notebooks (exported)
-├─ semantic-model/     # sm_foodswamp (TMDL)
-├─ report/             # rpt_food_swamps definition
-├─ docs/
-│   ├─ Food-Swamps-how-it-was-built.pdf / .pptx   # walkthrough deck
-│   ├─ rpt_food_swamps.pdf                        # exported report
-│   ├─ rpt_food_swamps.pbix                       # report file (live connection, no data)
-│   └─ screenshots/                               # images used in this README
+└─ docs/
+    ├─ rpt_food_swamps.pdf     # exported report (5 pages)
+    ├─ rpt_food_swamps.pbix    # report file (live connection to Fabric, no data inside)
+    └─ screenshots/            # images used in this README
 ```
 
 ## How to reproduce
 
 1. Create a Fabric workspace and a lakehouse named `lh_foodswamp`.
-2. Import the notebooks and attach them to the lakehouse.
+2. Create the five notebooks named below and attach them to the lakehouse.
 3. Run them in this order: `nb_bronze_food_atlas` → `nb_gold_county` → `nb_gold_world` → `nb_gold_india` → `nb_model_beat_the_odds`.
 4. Open `sm_foodswamp` and the report `rpt_food_swamps`.
 
