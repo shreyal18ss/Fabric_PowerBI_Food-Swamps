@@ -2,7 +2,7 @@
 
 A proof of concept that takes public health and food data end to end in Microsoft Fabric (Lakehouse, PySpark notebooks, MLflow) and presents it in a Power BI Direct Lake report. It asks one question: **do places with more junk-food outlets than healthy food stores have more obesity and diabetes?** The question is tested at three levels: US counties, countries of the world, and Indian districts.
 
-📊 **Walkthrough deck:** [docs/Food-Swamps-how-it-was-built.pdf](docs/Food-Swamps-how-it-was-built.pdf) (a plain-language explanation of every step, with the code)
+
 
 ## Key findings
 
